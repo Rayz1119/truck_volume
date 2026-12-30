@@ -5,6 +5,7 @@
 ## 作者与联系方式
 
 - 作者：Ray Zhang
+- GitHub：[@Rayz1119](https://github.com/Rayz1119)
 - 邮箱：<2272289680@qq.com>
 
 ## 主要改进
