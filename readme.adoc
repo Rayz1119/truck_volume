@@ -1,0 +1,30 @@
+= Lidar-app
+Ray Zhang <2272289680@qq.com>
+:hardbreaks:
+
+== 概述
+
+FLM03项目雷达软件实现。
+
+基本功能：
+
+* 雷达方量检测
+* 摄像头抓图
+
+== 方量算法 v1.1
+
+* 新增 `src/volume_engine.py`：标定式车厢模型、稳健车沿平面、前挡板识别与剔除、
+  遮挡感知货面补全、鲁棒多帧融合。
+* `src/analyser2.py` 已接入新引擎；`[volume] enabled=false` 可回退旧算法。
+* 配置项见 `docs/算法改进说明.md`；现场标定用 `tools/calibrate_site.py`。
+* 回归测试：`python3 tests/test_volume_engine.py`、`python3 tests/test_integration.py`。
+* 代码文件说明：`docs/代码文件说明.md`。
+
+== 软件依赖
+
+* python: v3.8.10
+* rospy
+
+== 变更日志
+
+参考 xref:changelog.adoc[changelog]

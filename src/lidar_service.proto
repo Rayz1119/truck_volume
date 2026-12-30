@@ -1,0 +1,58 @@
+syntax = "proto3";
+message CommonResp {
+	// 将客户端传入的req_id返回。
+	string req_id = 1;
+	// 错误码，0表示成功
+	uint32 code = 2;
+	// 具体错误信息
+	string msg = 3;
+}
+
+message StartReq {
+    // 由客户端传入
+      string req_id = 1;
+  }
+  // 开始测量回复参数
+  message StartResp {
+      CommonResp common = 1;
+  }
+
+  message VolumeEventReq {
+    // 由客户端传入
+    string req_id = 1;
+  }
+  
+  // 图片
+  message Image {
+      // 36位uuid
+      string id = 1;
+      // base64图片
+      string img = 2;
+  }
+  // 方量事件回复参数
+  message VolumeEventResp {
+      CommonResp common = 1;
+      // 事件状态，1检测中，2检测完成。
+      uint32 status = 2;
+      // 事件状态信息，检测中，检测完成
+      string status_msg = 3;
+      // 数据文件存放目录
+      string data_path = 4;
+      // 方量，string类型，避免float精度丢失，或 是否四舍五入等问题。
+      string volume = 5;
+      // 多张货箱图片
+      repeated Image imgs = 6;
+  }
+  service LidarService {
+    // 开始测量
+    rpc Start(StartReq) returns (StartResp) {}
+    // 方量事件
+    rpc VolumeEvent(VolumeEventReq) returns (VolumeEventResp) {}
+  }
+
+enum Errcode{
+    ERRCODE_OK = 0;
+    ERRCODE_NOT_EXIST = 1;
+    ERRCODE_REPEATED_REQ = 2;
+    ERRCODE_PARAM_ERR = 3;
+}

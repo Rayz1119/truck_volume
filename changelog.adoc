@@ -1,0 +1,28 @@
+= Changelog of lidar-app
+Ray Zhang <2272289680@qq.com>
+
+
+== v1.1.0
+Date: 2026-12-03
+
+.features:
+* 新增 `volume_engine.py`：标定式车厢模型（floor/rim/capacity）、稳健车沿平面
+  （RANSAC+MAD）、前挡板识别/剔除、2.5D 货面去飞点、遮挡感知补全、
+  多帧加权中位数融合、侧壁偏航精化。
+* `analyser2.py` 接入新引擎；保留旧 `_volume`，`[volume] enabled=false` 可回退。
+* `storage.py` 新增 `[volume]` 配置节（约 30 项，全部有默认值）。
+* `data_analyse2.py` 支持离线标定参数（floor/rim/box/ROI）和 load/capacity 输出。
+* 新增合成场景回归测试、旧算法 numpy 复刻、现场标定/复核工具。
+
+.fixes:
+* 修复前挡板翻起导致虚拟车沿平面被抬高/倾斜的问题。
+* 修复货物贴边时把货面当车沿、空方算成 0 的问题。
+* 修复 `height_diff > 0.2` 截断堆高、外圈一刀切、最近邻乱补洞的问题。
+* 修复逐帧方量相同导致 z-score 全 NaN、结果 NaN 的问题。
+* 修复 `box_width=0` 时宽度完全依赖点云分位数的问题（可用标定/ROI）。
+
+== v1.0.0
+Date: 
+
+.features:
+* 开发中

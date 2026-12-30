@@ -1,0 +1,73 @@
+syntax = "proto3";
+package flm03;
+
+message CommonResp{
+    int32 err = 1;     //error_code, 0 - 正常
+    string err_msg = 2; //错误描述
+}
+
+message StatusReq{
+}
+
+message StatusInfo{
+    float cpu_percent = 1;   //CPU占用
+    float mem_percent = 2;    //内存占用
+    int32 mea_status = 3;
+}
+
+message StatusResp{
+    CommonResp common = 1;
+    StatusInfo status = 2;
+}
+
+message Image {
+    string name = 1;    //图片名称
+    bytes content = 2;    //图片内容
+}
+
+message DetectResult{
+    string session_id = 1;
+    float length = 2;
+    float width = 3;
+    float height = 4;
+    float volume= 5;
+}
+
+message Event{
+    EventId evid = 1;
+    oneof evdata{
+        EvSysError sys_err = 2;
+        EvSessStart sess_start = 3;
+        EvSessFinish sess_finish = 4;
+        EvDetectResult detect_result = 5;
+    }
+}
+message EvSysError{
+    string message = 1;
+}
+message EvSessStart{
+    string session_id = 1;
+    string plate = 2;
+}
+message EvSessFinish{
+    string session_id = 1;
+}
+message EvDetectResult{
+    DetectResult result = 1;
+}
+
+enum EventId{
+    EVENT_ID_UNSPECIFIED = 0;
+    EVENT_ID_SYS_ERROR = 1;    //系统错误
+    EVENT_ID_SESS_START = 2;    //会话开始
+    EVENT_ID_SESS_FINISH = 3;    //会话结束
+    EVENT_ID_DETECT_RESULT = 4;    //检测结果
+}
+
+message Points{
+    uint32 frame_id = 1;    //帧号
+    uint64 timestamp = 2;    //毫秒级时间戳
+    uint32 total = 3;    //总点数
+    bytes positions = 4;    //坐标数据
+    bytes colors = 5;    //颜色数据
+}

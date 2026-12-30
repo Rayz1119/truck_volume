@@ -1,0 +1,20 @@
+# Runtime dependencies for Ubuntu 24.04 / Python 3.12 / aarch64.
+# ROS2 Jazzy (rclpy, sensor_msgs_py) is installed by deploy_ubuntu2404.sh via apt.
+numpy==1.26.4
+scipy==1.13.1
+opencv-python-headless==4.10.0.84
+open3d==0.20.0
+pypcd4>=1.3
+grpcio>=1.64
+protobuf==5.26.1
+Pypubsub==4.0.3
+openpyxl
+requests
+requests-toolbelt
+websockets==14.1
+psutil
+pandas==2.2.3
+python-docx
+Pillow
+pyecharts
+ffmpeg-python

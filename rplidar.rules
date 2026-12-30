@@ -1,0 +1,5 @@
+# set the udev rule , make the device_port be fixed by rplidar
+#
+#KERNEL=="ttyUSB*", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE:="0777", PROGRAM="/home/pi/rplidar_sdk_2.1.0/output/Linux/Release/sn_reader %k 1000000", SYMLINK+="rplidar-%c"
+KERNEL=="ttyUSB*", ATTRS{idVendor}=="10c4", ATTRS{idProduct}=="ea60", MODE:="0777", SYMLINK+="rplidar-%b"
+

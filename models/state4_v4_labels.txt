@@ -1,0 +1,4 @@
+﻿board
+empty
+loaded
+no_vehicle

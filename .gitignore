@@ -1,0 +1,53 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.venv/
+venv/
+
+# Data, images, logs
+data/
+frames/
+*.pcd
+*.tar
+*.tar.gz
+*.jpg
+*.jpeg
+*.png
+*.mp4
+*.log
+
+# Offline bundles, archives, wheels
+offline_*/
+*.zip
+*.7z
+*.whl
+
+# Model artifacts not in this repo
+*.onnx
+*.pt
+*.engine
+models/state4_v3*
+models/calib_state4/
+models/*.onnx
+models/*.pt
+
+# Vendor SDK binaries must be supplied separately
+*.so
+*.dll
+*.dylib
+sn_reader
+
+# Generated reports and result CSVs
+报告_*.docx
+报告_*.pdf
+out_*.csv
+compare_*.csv
+*.docx
+*.pdf
+
+# Backups / old snapshots
+backup_*/
+old_offline_snapshot/
+board_v1_runner/
+*.bak

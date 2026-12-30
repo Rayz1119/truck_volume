@@ -1,0 +1,15 @@
+[Unit]
+Description=Lidar truck volume service
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/lidar_app
+ExecStart=/bin/bash /opt/lidar_app/start.sh
+Restart=on-failure
+RestartSec=3
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
